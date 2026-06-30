@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Elektro Seker – Versionen vergleichen</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%}
+  body{font-family:'Barlow Condensed',system-ui,sans-serif;background:#0a0b0f;overflow:hidden}
+  #frame{width:100%;height:100vh;border:0;display:block;background:#fff}
+  .switch{
+    position:fixed;bottom:18px;left:18px;z-index:99999;
+    display:flex;align-items:center;gap:4px;padding:5px;border-radius:40px;
+    background:rgba(15,17,22,.92);box-shadow:0 10px 30px -8px rgba(0,0,0,.6);
+    backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.12);
+  }
+  .switch b{
+    font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#8b929c;
+    padding:0 10px 0 14px;font-weight:600;
+  }
+  .switch button{
+    font-family:inherit;font-weight:600;font-size:14px;letter-spacing:.04em;text-transform:uppercase;
+    padding:9px 18px;border:0;border-radius:30px;cursor:pointer;color:#cfd4da;background:transparent;
+    transition:all .2s ease;white-space:nowrap;
+  }
+  .switch button:hover{color:#fff}
+  .switch button.active{background:#D81F26;color:#fff;box-shadow:0 4px 14px -4px rgba(216,31,38,.7)}
+  .switch button.active.demo{background:#2f6df0;box-shadow:0 4px 14px -4px rgba(47,109,240,.7)}
+  @media(max-width:560px){.switch b{display:none}.switch button{padding:9px 13px;font-size:13px}}
+</style>
+</head>
+<body>
+
+<div class="switch" role="tablist" aria-label="Website-Version wählen">
+  <b>Version:</b>
+  <button id="btn-ours" class="active" onclick="show('index.html',this)">Version 1</button>
+  <button id="btn-demo" class="demo" onclick="show('demo.html',this)">Version 2</button>
+</div>
+
+<iframe id="frame" src="index.html" title="Website-Vorschau"></iframe>
+
+<script>
+  function show(src,btn){
+    document.getElementById('frame').src=src;
+    document.querySelectorAll('.switch button').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+</script>
+</body>
+</html>
